@@ -112,314 +112,172 @@ Returns the given user's top five most played artists in the last seven days on 
 
 * `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
 
-# Last.fm module
+# Translation module
 
-The Last.fm module allows the bot to retrieve statistics and information on artists and users in Last.fm's database. When retrieving user info, the bot checks its local database to see if any stored usernames or unique Discord IDs match up with known Last.fm handles before making a request to the Last.fm API.
+The translation module runs a query through Microsoft Translator and outputs a translation in the user's language of choice.
 
----
-
-### Similar artists
+### Text translation
 
 ```
-.similar <artist>
+.tr <input language code>:<output language code> <text to translate>
+
+.tr auto[:output language code] <text to translate>
+
+.tr <text to translate>
 ```
 
-Returns a list of similar artists as well as a percentage value of how closely the artists match, according to Last.fm.
+Translates the input text into the output language of choice. If the output language is not specified, the translator defaults to English output.
+
+If the input language is `auto`, the bot will automatically detect the language of the input text, then output the translated text in the language of the user's choice. Also provides a link to an mp3 audio stream of the translated text.
 
 **Arguments:**
 
-* `<artist>` an artist to compare on Last.fm
+* `<input language code>` The language code of the text you wish to translate
+
+* `<output language code>` The language code for the output after translation
+
+* `<text to translate>` The text to be translated
+
+# Turntable module
+
+The turntable module allows everyone in a given voice channel to interactively share and listen to music. Users can listen to the same tracks at the same time, while voting on tracks that are loved or unloved.
+
+### Join channel
+
+```
+.dj join
+```
+
+Calls the bot to enter yout voice channel
 
 ---
 
-### Artist description
+### Leave channel
 
 ```
-.getinfo <artist>
+.dj part
 ```
 
-Returns Last.fm's biography on the given artist.
-
-**Arguments:**
-
-* `<artist>` an artist to look up on Last.fm
+Removes the bot from your voice channel
 
 ---
 
-### Add to local database
+### Print queue
 
 ```
-.addlfm <Last.fm username>
+.dj list
 ```
 
-Adds an entry in discorcabot's database, linking your unique Discord ID to the provided Last.fm accounts.
-
-**Arguments:**
-
-* `<Last.fm username>` The Last.fm account to be linked to a Discord account
+Prints the current queue
 
 ---
 
-### Now playing
+### Clear queue
 
 ```
-.np [@Discord user | Last.fm handle]
+.dj clear
 ```
 
-Returns the currently playing or most recently scrobbled track on the associated Last.fm account. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
-
-**Arguments:**
-
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
-
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
-
----
-
-### Weekly charts
-
-```
-.charts [@Discord user | Last.fm handle]
-```
-
-Returns the given user's top five most played artists in the last seven days on Last.fm. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
-
-**Arguments:**
-
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
-
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
-
-# Last.fm module
-
-The Last.fm module allows the bot to retrieve statistics and information on artists and users in Last.fm's database. When retrieving user info, the bot checks its local database to see if any stored usernames or unique Discord IDs match up with known Last.fm handles before making a request to the Last.fm API.
-
----
-
-### Similar artists
-
-```
-.similar <artist>
-```
-
-Returns a list of similar artists as well as a percentage value of how closely the artists match, according to Last.fm.
-
-**Arguments:**
-
-* `<artist>` an artist to compare on Last.fm
-
----
-
-### Artist description
-
-```
-.getinfo <artist>
-```
-
-Returns Last.fm's biography on the given artist.
-
-**Arguments:**
-
-* `<artist>` an artist to look up on Last.fm
-
----
-
-### Add to local database
-
-```
-.addlfm <Last.fm username>
-```
-
-Adds an entry in discorcabot's database, linking your unique Discord ID to the provided Last.fm accounts.
-
-**Arguments:**
-
-* `<Last.fm username>` The Last.fm account to be linked to a Discord account
+Empties the current queue
 
 ---
 
 ### Now playing
 
 ```
-.np [@Discord user | Last.fm handle]
+.dj np
 ```
 
-Returns the currently playing or most recently scrobbled track on the associated Last.fm account. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
-
-**Arguments:**
-
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
-
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
+Prints the currently playing track
 
 ---
 
-### Weekly charts
+### Pause
 
 ```
-.charts [@Discord user | Last.fm handle]
+.dj pause
 ```
 
-Returns the given user's top five most played artists in the last seven days on Last.fm. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
-
-**Arguments:**
-
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
-
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
-
-# Last.fm module
-
-The Last.fm module allows the bot to retrieve statistics and information on artists and users in Last.fm's database. When retrieving user info, the bot checks its local database to see if any stored usernames or unique Discord IDs match up with known Last.fm handles before making a request to the Last.fm API.
+Pauses audio playback
 
 ---
 
-### Similar artists
+### Resume
 
 ```
-.similar <artist>
+.dj resume
 ```
 
-Returns a list of similar artists as well as a percentage value of how closely the artists match, according to Last.fm.
-
-**Arguments:**
-
-* `<artist>` an artist to compare on Last.fm
+Resumes audio playback
 
 ---
 
-### Artist description
+### Skip track
 
 ```
-.getinfo <artist>
+.dj skip
 ```
 
-Returns Last.fm's biography on the given artist.
-
-**Arguments:**
-
-* `<artist>` an artist to look up on Last.fm
+Casts a vote to skip the current track
 
 ---
 
-### Add to local database
+### Play media
 
 ```
-.addlfm <Last.fm username>
+.dj play <URL | search query>
 ```
-
-Adds an entry in discorcabot's database, linking your unique Discord ID to the provided Last.fm accounts.
 
 **Arguments:**
 
-* `<Last.fm username>` The Last.fm account to be linked to a Discord account
+* `<URL>` A URL to media for the bot to play back. The bot supports playback from sites listed [here](http://rg3.github.io/youtube-dl/supportedsites.html)
+
+***OR***
+
+* `<search query>` A query to YouTube for the bot to play back the top result
 
 ---
 
-### Now playing
+### Search for media
 
 ```
-.np [@Discord user | Last.fm handle]
+.dj search [platform] <search query>
 ```
-
-Returns the currently playing or most recently scrobbled track on the associated Last.fm account. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
 
 **Arguments:**
 
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
+* `[platform]` The platform from which the bot can search. Either `SoundCloud` (or `sc`) or `YouTube` (or `yt`) supported currently. Defaults to YouTube search if no platform is explicitly mentioned
 
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
+* `<search query>` A query to the chosen platform for the bot to display the top results for you to choose
 
----
+# Twitter module
 
-### Weekly charts
+The Twitter module allows the bot to return the most recent tweet by a Twitter user. The bot users Twitter's API to retrieve tweet details for the given Twitter handle, provided that the user is not
+
+### Recent tweet lookup
 
 ```
-.charts [@Discord user | Last.fm handle]
+.tw <Twitter handle>
 ```
 
-Returns the given user's top five most played artists in the last seven days on Last.fm. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
+Returns the most recent tweet by the given user if the account is not protected.
 
 **Arguments:**
 
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
+* `<Twitter handle>` the username of the Twitter account to look up
 
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
+# YouTube module
 
-# Last.fm module
+The YouTube module allows the bot to return the top search result for a user's query.
 
-The Last.fm module allows the bot to retrieve statistics and information on artists and users in Last.fm's database. When retrieving user info, the bot checks its local database to see if any stored usernames or unique Discord IDs match up with known Last.fm handles before making a request to the Last.fm API.
-
----
-
-### Similar artists
+### YouTube search
 
 ```
-.similar <artist>
+.yt <search query>
 ```
 
-Returns a list of similar artists as well as a percentage value of how closely the artists match, according to Last.fm.
+Returns the top search result for the provided query.
 
 **Arguments:**
 
-* `<artist>` an artist to compare on Last.fm
-
----
-
-### Artist description
-
-```
-.getinfo <artist>
-```
-
-Returns Last.fm's biography on the given artist.
-
-**Arguments:**
-
-* `<artist>` an artist to look up on Last.fm
-
----
-
-### Add to local database
-
-```
-.addlfm <Last.fm username>
-```
-
-Adds an entry in discorcabot's database, linking your unique Discord ID to the provided Last.fm accounts.
-
-**Arguments:**
-
-* `<Last.fm username>` The Last.fm account to be linked to a Discord account
-
----
-
-### Now playing
-
-```
-.np [@Discord user | Last.fm handle]
-```
-
-Returns the currently playing or most recently scrobbled track on the associated Last.fm account. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
-
-**Arguments:**
-
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
-
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
-
----
-
-### Weekly charts
-
-```
-.charts [@Discord user | Last.fm handle]
-```
-
-Returns the given user's top five most played artists in the last seven days on Last.fm. If no argument is provided, discorcabot will look up its local database to see if the command caller is linked to a Last.fm account, and then fetch the data from Last.fm.
-
-**Arguments:**
-
-* `[@Discord user]` (optional) Check the currently playing or most recently played track of another Discord user who has a Last.fm account connected via Discorcabot
-
-* `[Last.fm handle]` (optional) Check the currently playing or most recently played track of a Last.fm user
+* `<search query>` A query to YouTube for the bot to obtain the top result
